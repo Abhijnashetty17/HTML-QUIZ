@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Quiz Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f8ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    #quiz-container {
+        background: #fff;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #aaa;
+        width: 400px;
+    }
+    h2 { color: #333; }
+    button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        border: none;
+        background-color: #4CAF50;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover { background-color: #45a049; }
+    .option { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h2 id="question">Question Text</h2>
+    <div id="options"></div>
+    <button id="next-btn">Next</button>
+    <h3 id="score" style="display:none;">Your Score: 0</h3>
+</div>
+
+<script>
+const quizData = [
+    {
+        question: "What is the capital of India?",
+        options: ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+        answer: 0
+    },
+    {
+        question: "Which language is this quiz written in?",
+        options: ["Java", "Python", "C++", "JavaScript"],
+        answer: 1
+    },
+    {
+        question: "Which planet is called the Red Planet?",
+        options: ["Earth", "Venus", "Mars", "Jupiter"],
+        answer: 2
+    },
+    {
+        question: "What does HTML stand for?",
+        options: ["Hyper Trainer Markup Language","Hyper Text Markup Language","High Text Markup Language","Hyper Tool Multi Language"],
+        answer: 1
+    },
+    {
+        question: "Which is the largest mammal?",
+        options: ["Elephant", "Blue Whale", "Giraffe", "Hippo"],
+        answer: 1
+    }
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const nextBtn = document.getElementById('next-btn');
+const scoreEl = document.getElementById('score');
+
+function loadQuestion() {
+    optionsEl.innerHTML = '';
+    if(current < quizData.length) {
+        questionEl.textContent = quizData[current].question;
+        quizData[current].options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.textContent = opt;
+            btn.classList.add('option');
+            btn.onclick = () => selectAnswer(index);
+            optionsEl.appendChild(btn);
+        });
+    } else {
+        questionEl.style.display = 'none';
+        optionsEl.style.display = 'none';
+        nextBtn.style.display = 'none';
+        scoreEl.style.display = 'block';
+        scoreEl.textContent = `🎉 Your Score: ${score}/${quizData.length}`;
+    }
+}
+
+function selectAnswer(selected) {
+    if(selected === quizData[current].answer) score++;
+    current++;
+    loadQuestion();
+}
+
+nextBtn.onclick = () => {
+    current++;
+    loadQuestion();
+}
+
+// Initialize first question
+loadQuestion();
+</script>
+
+</body>
+</html>
